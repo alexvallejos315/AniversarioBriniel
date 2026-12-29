@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Briggite &amp; Daniel — Feliz Navidad y Nuestro Compromiso</title>
+  <meta name="description" content="Celebrando nuestra primera Navidad comprometidos — Briggite &amp; Daniel." />
+
+  <!-- Preconnect for Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Swiper 11 CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="intro-locked">
+
+  <!-- Global Falling Snow & Festive Sparkle Canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       INTRO STAGE: ANIMATED CHRISTMAS & ENGAGEMENT LETTER
+       Shows principal.jpeg + "Ver sorpresa" button
+  ========================================================== -->
+  <section id="intro-stage" class="intro-stage" aria-label="Carta de bienvenida para Briggite">
+    <div class="intro-backdrop-glow" aria-hidden="true"></div>
+
+    <!-- Subtle Hanging Christmas Ornaments -->
+    <div class="intro-ornaments" aria-hidden="true">
+      <div class="ornament-drop drop-1">
+        <span class="ornament-string"></span>
+        <span class="ornament-ball ball-rose"></span>
+      </div>
+      <div class="ornament-drop drop-2">
+        <span class="ornament-string"></span>
+        <span class="ornament-star">✦</span>
+      </div>
+      <div class="ornament-drop drop-3">
+        <span class="ornament-string"></span>
+        <span class="ornament-ball ball-crimson"></span>
+      </div>
+      <div class="ornament-drop drop-4">
+        <span class="ornament-string"></span>
+        <span class="ornament-ball ball-gold"></span>
+      </div>
+    </div>
+
+    <div class="intro-container">
+      <!-- Envelope Assembly (Animated 3D Opening) -->
+      <div id="envelope-scene" class="envelope-scene" role="button" tabindex="0" aria-label="Abrir carta animada">
+        <p id="envelope-hint" class="envelope-hint">
+          <span class="hint-sparkle">✦</span> Una carta especial de Navidad para ti <span class="hint-sparkle">✦</span>
+        </p>
+
+        <div id="envelope-wrapper" class="envelope-wrapper">
+          <!-- Back of envelope -->
+          <div class="envelope-back"></div>
+
+          <!-- Inner peeking parchment preview during fold open -->
+          <div id="envelope-inner-sheet" class="envelope-inner-sheet">
+            <div class="inner-sheet-border">
+              <span class="inner-sheet-script">Para Briggite</span>
+              <div class="inner-sheet-mini-frame">
+                <img src="Imgs/principal.jpeg" alt="Recuerdo especial de Briggite" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Front envelope folds -->
+          <div class="envelope-front-left"></div>
+          <div class="envelope-front-right"></div>
+          <div class="envelope-front-bottom">
+            <div class="envelope-address">
+              <span class="address-to">Para:</span>
+              <span class="address-name">Briggite</span>
+              <span class="address-from">Con todo mi amor, Daniel • Navidad</span>
+            </div>
+          </div>
+
+          <!-- Top 3D animated flap -->
+          <div id="envelope-flap" class="envelope-flap"></div>
+
+          <!-- Glowing Rose-Gold & Crimson Wax Seal -->
+          <div id="wax-seal" class="wax-seal" aria-hidden="true">
+            <div class="wax-seal-ring"></div>
+            <span class="wax-seal-monogram">B ♥ D</span>
+          </div>
+        </div>
+
+        <button id="open-envelope-btn" type="button" class="envelope-tap-pill">
+          <i data-lucide="mail-open"></i>
+          <span>Toca para abrir la carta</span>
+        </button>
+      </div>
+
+      <!-- Revealed Luxury Animated Letter Card (Shows principal.jpeg + Ver sorpresa) -->
+      <article id="letter-reveal" class="letter-reveal" aria-hidden="true">
+        <div class="letter-paper">
+          <!-- Decorative Holly & Rose Corner SVG -->
+          <svg class="letter-corner corner-tl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <path d="M6 72 C10 38, 34 12, 72 8" stroke="#E6C27A" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M14 58 C18 36, 36 18, 60 14" stroke="#F28FB0" stroke-width="1" stroke-dasharray="3 4"/>
+            <circle cx="18" cy="18" r="4" fill="#C81D3A"/>
+            <circle cx="27" cy="14" r="3" fill="#E35D8D"/>
+            <circle cx="14" cy="27" r="3" fill="#E6C27A"/>
+          </svg>
+          <svg class="letter-corner corner-br" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <path d="M6 72 C10 38, 34 12, 72 8" stroke="#E6C27A" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M14 58 C18 36, 36 18, 60 14" stroke="#F28FB0" stroke-width="1" stroke-dasharray="3 4"/>
+            <circle cx="18" cy="18" r="4" fill="#C81D3A"/>
+            <circle cx="27" cy="14" r="3" fill="#E35D8D"/>
+            <circle cx="14" cy="27" r="3" fill="#E6C27A"/>
+          </svg>
+
+          <div class="letter-header">
+            <span class="letter-eyebrow">✦ Feliz Navidad • Nuestro Compromiso ✦</span>
+            <h1 class="letter-title">Para mi amada Briggite</h1>
+          </div>
+
+          <div class="letter-body-grid">
+            <!-- Keepsake Framed principal.jpeg -->
+            <div class="letter-photo-frame">
+              <div class="photo-tape tape-top"></div>
+              <div class="letter-photo-mat">
+                <img
+                  src="Imgs/principal.jpeg"
+                  alt="Briggite en su primer añito junto a sus abuelitos"
+                  class="letter-principal-img"
+                />
+              </div>
+              <span class="photo-keepsake-tag">
+                <i data-lucide="heart"></i> Siempre en tu corazón y en el nuestro
+              </span>
+            </div>
+
+            <!-- Heartfelt Dedication + CTA -->
+            <div class="letter-message-col">
+              <p class="letter-lead">
+                Mi amor,
+              </p>
+              <p class="letter-text">
+                Desde aquella pequeña princesa coronada en su primer añito hasta la mujer increíble con la que hoy celebro nuestra primera Navidad comprometidos… cada paso nos trajo a este instante mágico.
+              </p>
+              <p class="letter-text">
+                Quienes siempre te amaron y te cuidan desde el cielo estuvieron contigo sobre tu corazón la noche en que dijiste <strong>“¡Sí!”</strong>. Preparé este rincón lleno de nuestros recuerdos más hermosos para ti.
+              </p>
+
+              <div class="letter-signature">
+                <span>Con amor infinito,</span>
+                <strong>Daniel</strong>
+              </div>
+
+              <button id="btn-ver-sorpresa" type="button" class="btn-surprise">
+                <span class="btn-surprise-shimmer" aria-hidden="true"></span>
+                <i data-lucide="sparkles"></i>
+                <span>Ver sorpresa</span>
+                <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SURPRISE CINEMA OVERLAY
+       1) Fullscreen black tribute message with hearts
+       2) Animated 5 -> 4 -> 3 -> 2 -> 1 countdown
+       3) Fullscreen responsive video (Imgs/abuelos.mp4)
+       4) Smooth redirect into main celebration page on end
+  ========================================================== -->
+  <section id="surprise-cinema" class="surprise-cinema" aria-hidden="true" aria-label="Sorpresa especial para Briggite">
+    <div id="cinema-hearts-layer" class="cinema-hearts-layer" aria-hidden="true"></div>
+
+    <!-- Stage 1: Emotional Tribute Words -->
+    <div id="cinema-message-stage" class="cinema-stage cinema-message-stage">
+      <div class="cinema-message-inner">
+        <span class="cinema-heart-emblem" aria-hidden="true">💖</span>
+        <p id="cinema-msg-line-1" class="cinema-tribute-text">
+          Nunca olvides lo especial que eres desde el primer año.
+        </p>
+        <p id="cinema-msg-line-2" class="cinema-tribute-text cinema-tribute-accent">
+          Tus abuelitos siempre estarán contigo mi amor bella <span class="inline-heart">♥</span> te amoooo <span class="inline-heart">♥</span>
+        </p>
+        <div class="cinema-progress-wrap" aria-hidden="true">
+          <div id="cinema-msg-progress" class="cinema-progress-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 2: Animated Countdown 5 4 3 2 1 -->
+    <div id="cinema-countdown-stage" class="cinema-stage cinema-countdown-stage" aria-hidden="true">
+      <p class="cinema-countdown-label">Prepárate mi amor...</p>
+      <div class="countdown-ring-wrap">
+        <svg class="countdown-svg" viewBox="0 0 180 180" aria-hidden="true">
+          <circle class="countdown-track" cx="90" cy="90" r="80" />
+          <circle id="countdown-progress-ring" class="countdown-progress" cx="90" cy="90" r="80" />
+        </svg>
+        <span id="countdown-number" class="countdown-number">5</span>
+      </div>
+      <div class="countdown-hearts-row" aria-hidden="true">
+        <span>♥</span><span>💖</span><span>♥</span>
+      </div>
+    </div>
+
+    <!-- Stage 3: Fullscreen Responsive Video -->
+    <div id="cinema-video-stage" class="cinema-stage cinema-video-stage" aria-hidden="true">
+      <video
+        id="surprise-video"
+        class="surprise-video"
+        src="Imgs/abuelos.mp4"
+        playsinline
+        preload="auto"
+      ></video>
+
+      <button id="cinema-video-play-fallback" type="button" class="cinema-video-fallback" hidden>
+        <i data-lucide="play"></i>
+        <span>Toca para reproducir el video</span>
+      </button>
+
+      <div class="cinema-video-hud">
+        <div class="cinema-video-progress-track" aria-hidden="true">
+          <div id="cinema-video-progress-fill" class="cinema-video-progress-fill"></div>
+        </div>
+        <div class="cinema-video-controls">
+          <button id="cinema-video-mute-btn" type="button" class="cinema-hud-btn" title="Silenciar o activar audio">
+            <i data-lucide="volume-2"></i>
+          </button>
+          <button id="cinema-skip-btn" type="button" class="cinema-skip-btn">
+            <span>Entrar a la página</span>
+            <i data-lucide="arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN WEBSITE (Unveiled after the tribute & video finish)
+  ========================================================== -->
+  <div id="main-site" class="main-site" aria-hidden="true">
+
+    <!-- Delicate Twinkling Christmas Fairy Lights Garland -->
+    <div class="fairy-lights-bar" aria-hidden="true">
+      <ul class="fairy-wire">
+        <li class="bulb bulb-rose"></li>
+        <li class="bulb bulb-gold"></li>
+        <li class="bulb bulb-crimson"></li>
+        <li class="bulb bulb-pine"></li>
+        <li class="bulb bulb-rose"></li>
+        <li class="bulb bulb-gold"></li>
+        <li class="bulb bulb-crimson"></li>
+        <li class="bulb bulb-rose"></li>
+        <li class="bulb bulb-gold"></li>
+        <li class="bulb bulb-pine"></li>
+        <li class="bulb bulb-crimson"></li>
+        <li class="bulb bulb-rose"></li>
+        <li class="bulb bulb-gold"></li>
+        <li class="bulb bulb-crimson"></li>
+        <li class="bulb bulb-rose"></li>
+        <li class="bulb bulb-gold"></li>
+      </ul>
+    </div>
+
+    <!-- Floating Glassmorphic Navigation -->
+    <header id="site-header" class="site-header">
+      <nav class="nav-shell" aria-label="Navegación principal">
+        <a href="#inicio" class="nav-brand">
+          <span class="brand-monogram">B <span class="brand-heart">♥</span> D</span>
+          <span class="brand-sub">Navidad &amp; Compromiso</span>
+        </a>
+
+        <div class="nav-links" id="nav-links">
+          <a href="#inicio" class="nav-link active" data-section="inicio">Inicio</a>
+          <a href="#pedida" class="nav-link" data-section="pedida">
+            La Pedida <span class="nav-count">24</span>
+          </a>
+          <a href="#especiales" class="nav-link" data-section="especiales">
+            Especiales <span class="nav-count">2</span>
+          </a>
+          <a href="#divertidas" class="nav-link" data-section="divertidas">
+            Divertidas <span class="nav-count">2</span>
+          </a>
+          <a href="#navidad" class="nav-link" data-section="navidad">Brindis</a>
+        </div>
+
+        <div class="nav-actions">
+          <button id="btn-replay-letter" type="button" class="icon-pill" title="Volver a ver la carta animada">
+            <i data-lucide="mail-open"></i>
+            <span class="pill-label">Carta</span>
+          </button>
+          <button id="btn-toggle-music" type="button" class="icon-btn" title="Activar melodía navideña" aria-pressed="false">
+            <i data-lucide="volume-x"></i>
+          </button>
+          <button id="btn-toggle-snow" type="button" class="icon-btn active" title="Activar o pausar nieve" aria-pressed="true">
+            <i data-lucide="snowflake"></i>
+          </button>
+          <button id="btn-mobile-menu" type="button" class="icon-btn mobile-only" aria-label="Abrir menú" aria-expanded="false">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+        <a href="#inicio" class="mobile-link">Inicio</a>
+        <a href="#pedida" class="mobile-link">💍 La Pedida <span>(24 fotos)</span></a>
+        <a href="#especiales" class="mobile-link">💖 Momentos Especiales <span>(2 fotos)</span></a>
+        <a href="#divertidas" class="mobile-link">😂 Momentos Divertidos <span>(2 fotos)</span></a>
+        <a href="#navidad" class="mobile-link">🎄 Brindis Navideño</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- =====================================================
+           SECTION 0: CINEMATIC HERO — NAVIDAD & COMPROMISO
+      ====================================================== -->
+      <section id="inicio" class="hero-section">
+        <div class="hero-media" aria-hidden="true">
+          <img src="Imgs/16.jpg" alt="" class="hero-bg-img" id="hero-bg-img" />
+          <div class="hero-overlay-gradient"></div>
+          <div class="hero-bokeh-layer">
+            <span class="bokeh b1"></span>
+            <span class="bokeh b2"></span>
+            <span class="bokeh b3"></span>
+            <span class="bokeh b4"></span>
+            <span class="bokeh b5"></span>
+          </div>
+        </div>
+
+        <div class="hero-content container">
+          <div class="hero-badge hero-anim">
+            <span class="badge-dot"></span>
+            <span>Feliz Navidad • Nuestra Historia de Compromiso</span>
+            <span class="badge-dot"></span>
+          </div>
+
+          <h1 class="hero-title hero-anim">
+            <span class="hero-script">Briggite &amp; Daniel</span>
+            <span class="hero-subtitle-serif">Nuestra Primera Navidad Comprometidos</span>
+          </h1>
+
+          <p class="hero-description hero-anim">
+            Entre rosas rojas, brisa marina, destellos dorados y el rosa más bonito de nuestra vida… celebramos el amor que nos une esta Navidad y para siempre.
+          </p>
+
+          <div class="hero-cta-row hero-anim">
+            <a href="#pedida" class="btn-primary-rose">
+              <i data-lucide="sparkles"></i>
+              <span>Explorar nuestros recuerdos</span>
+            </a>
+            <button id="btn-hero-celebrate" type="button" class="btn-ghost-gold">
+              <i data-lucide="party-popper"></i>
+              <span>¡Celebrar el “Sí”!</span>
+            </button>
+          </div>
+
+          <!-- 3 Separated Chapter Quick-Jump Cards -->
+          <div class="chapter-portal-grid hero-anim">
+            <a href="#pedida" class="chapter-portal portal-proposal">
+              <div class="portal-thumb">
+                <img src="Imgs/25.jpg" alt="Anillo rosa de compromiso" />
+              </div>
+              <div class="portal-info">
+                <span class="portal-tag">Capítulo 01 • 24 Fotos</span>
+                <h3>La Pedida</h3>
+                <p>La noche mágica bajo el arco de rosas y fuegos artificiales.</p>
+              </div>
+              <span class="portal-arrow"><i data-lucide="arrow-up-right"></i></span>
+            </a>
+
+            <a href="#especiales" class="chapter-portal portal-special">
+              <div class="portal-thumb">
+                <img src="Imgs/e_2.jpeg" alt="Momentos especiales juntos" />
+              </div>
+              <div class="portal-info">
+                <span class="portal-tag">Capítulo 02 • 2 Fotos</span>
+                <h3>Momentos Especiales</h3>
+                <p>Nuestros instantes más tiernos, metas y detalles del corazón.</p>
+              </div>
+              <span class="portal-arrow"><i data-lucide="arrow-up-right"></i></span>
+            </a>
+
+            <a href="#divertidas" class="chapter-portal portal-funny">
+              <div class="portal-thumb">
+                <img src="Imgs/d_2.jpeg" alt="Momentos divertidos con globos" />
+              </div>
+              <div class="portal-info">
+                <span class="portal-tag">Capítulo 03 • 2 Fotos</span>
+                <h3>Momentos Divertidos</h3>
+                <p>Risas imparables, globos gigantes y pura complicidad.</p>
+              </div>
+              <span class="portal-arrow"><i data-lucide="arrow-up-right"></i></span>
+            </a>
+          </div>
+        </div>
+
+        <a href="#pedida" class="scroll-cue" aria-label="Desplazar hacia La Pedida">
+          <span>Descubre la historia</span>
+          <i data-lucide="chevron-down"></i>
+        </a>
+      </section>
+
+      <!-- Festive Pine & Rose Divider -->
+      <div class="festive-divider divider-dark-to-dark" aria-hidden="true">
+        <span class="divider-line"></span>
+        <span class="divider-emblem">✦ 💍 ✦</span>
+        <span class="divider-line"></span>
+      </div>
+
+      <!-- =====================================================
+           SECTION 1: LA PEDIDA (24 NUMERIC PHOTOS)
+      ====================================================== -->
+      <section id="pedida" class="section-proposal">
+        <div class="container">
+          <div class="section-header reveal-up">
+            <span class="section-kicker">Capítulo 01 • Fotos de la Pedida</span>
+            <h2 class="section-title">¿Quieres Casarte Conmigo?</h2>
+            <p class="section-subtitle">
+              Veinticuatro instantes inolvidables de la noche en que el cielo se llenó de luces, el mar fue testigo y un anillo rosa selló nuestra promesa eterna.
+            </p>
+          </div>
+
+          <!-- Part A: Interactive 3D Coverflow Highlight Reel (Swiper.js) -->
+          <div class="proposal-carousel-wrap reveal-up">
+            <div class="carousel-label">
+              <i data-lucide="film"></i>
+              <span>Momentos Cumbres en 3D — Desliza o haz clic para explorar</span>
+            </div>
+
+            <div class="swiper proposal-swiper" id="proposal-swiper">
+              <div class="swiper-wrapper" id="proposal-swiper-wrapper">
+                <!-- Populated dynamically by script.js with highlight proposal shots -->
+              </div>
+              <div class="swiper-pagination"></div>
+              <button class="swiper-button-prev" aria-label="Foto anterior"></button>
+              <button class="swiper-button-next" aria-label="Foto siguiente"></button>
+            </div>
+          </div>
+
+          <!-- Part B: Filterable Complete Gallery of ALL 24 Proposal Photos -->
+          <div class="proposal-gallery-header reveal-up">
+            <div class="gallery-heading-group">
+              <h3>Álbum Completo de la Pedida</h3>
+              <p>Haz clic en cualquier fotografía para abrirla en pantalla completa</p>
+            </div>
+
+            <div class="proposal-filters" role="tablist" aria-label="Filtrar momentos de la pedida">
+              <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">
+                Todas <span>24</span>
+              </button>
+              <button type="button" class="filter-pill" data-filter="pregunta" role="tab" aria-selected="false">
+                La Pregunta <span>8</span>
+              </button>
+              <button type="button" class="filter-pill" data-filter="anillo" role="tab" aria-selected="false">
+                El Sí y el Anillo <span>7</span>
+              </button>
+              <button type="button" class="filter-pill" data-filter="celebracion" role="tab" aria-selected="false">
+                Chispas y Luces <span>9</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="proposal-grid" class="proposal-masonry">
+            <!-- All 24 numeric photos rendered cleanly by script.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Curved Editorial Transition into Blush/Ivory Special Section -->
+      <div class="wave-transition wave-to-blush" aria-hidden="true">
+        <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+          <path d="M0,40 C360,115 1080,-10 1440,65 L1440,110 L0,110 Z" fill="var(--bg-blush-surface)"></path>
+        </svg>
+      </div>
+
+      <!-- =====================================================
+           SECTION 2: MOMENTOS ESPECIALES (e_1.jpeg & e_2.jpeg)
+           Warm Blush Rose & Ivory Editorial Scrapbook Theme
+      ====================================================== -->
+      <section id="especiales" class="section-special">
+        <div class="special-bg-botanicals" aria-hidden="true"></div>
+
+        <div class="container">
+          <div class="section-header section-header-light reveal-up">
+            <span class="section-kicker kicker-crimson">Capítulo 02 • Momentos Especiales</span>
+            <h2 class="section-title title-dark">Cuando Estamos Juntos</h2>
+            <p class="section-subtitle subtitle-dark">
+              Más allá de las grandes noches, nuestra historia vive en esos momentos lindos que nos llenan el alma: detalles hechos con amor y metas conquistadas de la mano.
+            </p>
+          </div>
+
+          <div class="special-scrapbook-stack" id="special-grid">
+            <!-- Rendered by script.js with bespoke storytelling cards for e_1.jpeg and e_2.jpeg -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Curved Transition into Festive Berry-Rose Funny Section -->
+      <div class="wave-transition wave-to-funny" aria-hidden="true">
+        <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+          <path d="M0,70 C420,-10 980,120 1440,35 L1440,110 L0,110 Z" fill="var(--bg-berry-deep)"></path>
+        </svg>
+      </div>
+
+      <!-- =====================================================
+           SECTION 3: MOMENTOS DIVERTIDOS (d_1.jpeg & d_2.jpeg)
+           Playful Festive Party-Confetti Polaroid Studio
+      ====================================================== -->
+      <section id="divertidas" class="section-funny">
+        <div class="funny-confetti-dots" aria-hidden="true"></div>
+
+        <div class="container">
+          <div class="section-header reveal-up">
+            <span class="section-kicker kicker-pink-bright">Capítulo 03 • Momentos Divertidos</span>
+            <h2 class="section-title">Risas, Globos y Complicidad</h2>
+            <p class="section-subtitle">
+              Porque el amor más bonito también es saber reírse a carcajadas juntos… ¡hasta cuando el anillo de compromiso viene en tamaño gigante!
+            </p>
+          </div>
+
+          <div class="funny-stage-controls reveal-up">
+            <button id="btn-funny-confetti" type="button" class="btn-party-burst">
+              <i data-lucide="party-popper"></i>
+              <span>¡Lanzar confeti de fiesta!</span>
+            </button>
+            <button id="btn-funny-shuffle" type="button" class="btn-funny-wiggle">
+              <i data-lucide="smile"></i>
+              <span>¡Sacudir las polaroids!</span>
+            </button>
+          </div>
+
+          <!-- Interactive 2-Act Comic Polaroid Stage for d_1.jpeg & d_2.jpeg -->
+          <div class="funny-polaroid-stage" id="funny-grid">
+            <!-- Rendered dynamically by script.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 4: BRINDIS NAVIDEÑO & FINALE
+      ====================================================== -->
+      <section id="navidad" class="section-finale">
+        <div class="container">
+          <div class="finale-card reveal-up">
+            <!-- Animated Christmas Pine & Rose Ring Crest SVG -->
+            <div class="finale-crest" aria-hidden="true">
+              <svg viewBox="0 0 160 160" fill="none">
+                <circle cx="80" cy="80" r="64" stroke="#E6C27A" stroke-width="1.5" stroke-dasharray="5 5" class="crest-spin" />
+                <circle cx="80" cy="80" r="52" stroke="#F28FB0" stroke-width="1.5" />
+                <path d="M52 84 C52 66, 65 54, 80 54 C95 54, 108 66, 108 84 C108 102, 95 114, 80 114 C65 114, 52 102, 52 84 Z" stroke="#E6C27A" stroke-width="2.8" />
+                <!-- Pink Gem Diamond on top of Ring -->
+                <polygon points="80,36 92,48 80,60 68,48" fill="#F28FB0" stroke="#FCE4A6" stroke-width="2" />
+                <polygon points="80,41 87,48 80,55 73,48" fill="#FFD6E4" />
+                <!-- Holly Berries -->
+                <circle cx="34" cy="80" r="4" fill="#C81D3A" />
+                <circle cx="126" cy="80" r="4" fill="#C81D3A" />
+                <circle cx="80" cy="128" r="4" fill="#1F6F50" />
+              </svg>
+            </div>
+
+            <span class="finale-eyebrow">✦ Feliz Navidad 2026 • Por Siempre Juntos ✦</span>
+            <h2 class="finale-title">Briggite &amp; Daniel</h2>
+            <p class="finale-quote">
+              “Esta Navidad no solo celebramos una fecha especial… celebramos el inicio de nuestra vida juntos, cada risa compartida, cada sueño por cumplir y el amor que nos ilumina hoy y siempre.”
+            </p>
+
+            <div class="finale-actions">
+              <button id="btn-finale-fireworks" type="button" class="btn-primary-rose">
+                <i data-lucide="sparkles"></i>
+                <span>¡Brindar con Fuegos Artificiales!</span>
+              </button>
+              <button id="btn-finale-letter" type="button" class="btn-ghost-gold">
+                <i data-lucide="mail-open"></i>
+                <span>Volver a abrir la carta</span>
+              </button>
+            </div>
+
+            <div class="finale-meta">
+              <span>🎄 Navidad llena de amor</span>
+              <span>•</span>
+              <span>💍 Ella dijo que SÍ</span>
+              <span>•</span>
+              <span>💖 29 recuerdos eternos</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-names">Briggite <span class="footer-heart">♥</span> Daniel</p>
+        <p class="footer-note">Hecho con todo el amor del mundo para celebrar nuestra Navidad y Compromiso.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       FLOATING VINTAGE CHILDHOOD CHRISTMAS MUSIC-BOX PLAYER
+  ========================================================== -->
+  <aside id="music-box-widget" class="music-box-widget" aria-label="Cajita musical navideña">
+    <button id="mb-play-btn" type="button" class="mb-play-btn" title="Reproducir o pausar cajita musical" aria-pressed="false">
+      <span class="mb-disc" aria-hidden="true">
+        <i data-lucide="music"></i>
+      </span>
+    </button>
+    <div class="mb-info" id="mb-info-trigger" role="button" tabindex="0" title="Toca para escuchar o pausar">
+      <span id="mb-status-label" class="mb-eyebrow">Toca para activar cajita musical</span>
+      <div class="mb-title-row">
+        <span class="mb-bars" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <strong id="mb-track-title" class="mb-track-title">Noche de Paz</strong>
+      </div>
+    </div>
+    <button id="mb-next-btn" type="button" class="mb-next-btn" title="Cambiar melodía navideña clásica" aria-label="Siguiente melodía navideña">
+      <i data-lucide="skip-forward"></i>
+    </button>
+  </aside>
+
+  <!-- =========================================================
+       CINEMA FULLSCREEN LIGHTBOX MODAL
+  ========================================================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Visor de fotografías">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+
+    <div class="lightbox-topbar">
+      <div class="lightbox-meta-pill">
+        <span id="lightbox-category" class="lb-category">La Pedida</span>
+        <span class="lb-dot">•</span>
+        <span id="lightbox-counter" class="lb-counter">1 / 24</span>
+      </div>
+      <div class="lightbox-top-actions">
+        <button id="lightbox-love-btn" type="button" class="lb-icon-btn" title="Me encanta esta foto">
+          <i data-lucide="heart"></i>
+        </button>
+        <button id="lightbox-close" type="button" class="lb-icon-btn" aria-label="Cerrar visor">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+    </div>
+
+    <button id="lightbox-prev" type="button" class="lb-nav lb-prev" aria-label="Foto anterior">
+      <i data-lucide="chevron-left"></i>
+    </button>
+
+    <figure class="lightbox-stage">
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <figcaption class="lightbox-caption-bar">
+        <h4 id="lightbox-title"></h4>
+        <p id="lightbox-desc"></p>
+      </figcaption>
+    </figure>
+
+    <button id="lightbox-next" type="button" class="lb-nav lb-next" aria-label="Foto siguiente">
+      <i data-lucide="chevron-right"></i>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       CDN SCRIPTS
+  ========================================================== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <!-- App Logic -->
+  <script src="script.js"></script>
+</body>
+</html>
